@@ -6,21 +6,22 @@ on:
 jobs:
   runner:
     runs-on: self-hosted
-    name: Self-hosted runner simulation
+    name: Self-hosted runner
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Show runner info
         run: |
-          echo "Runner OS: $RUNNER_OS"
-          echo "Runner Arch: $RUNNER_ARCH"
-          echo "Runner Name: $RUNNER_NAME"
-          echo "Runner Temp: $RUNNER_TEMP"
-          echo "Hostname: $(hostname)"
-          echo "User: $(whoami)"
-          echo "Pool: GitHub-hosted"
-          echo "Agent: self-hosted runner simulation"
+          echo "Runner OS: ${{ runner.os }}"
+          echo "Runner Arch: ${{ runner.arch }}"
+          echo "Runner Name: ${{ runner.name }}"
+          echo "Hostname: $env:COMPUTERNAME"
+          echo "User: $env:USERNAME"
+          echo "Pool: self-hosted"
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -29,4 +30,4 @@ jobs:
         run: python --version
 
       - name: Finish
-        run: echo "Runner job finished ✅"
+        run: echo "Runner job finished"
