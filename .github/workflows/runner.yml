@@ -5,7 +5,7 @@ on:
 
 jobs:
   runner:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     name: Self-hosted runner simulation
 
     steps:
