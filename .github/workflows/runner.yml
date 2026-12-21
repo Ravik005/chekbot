@@ -1,0 +1,32 @@
+name: Runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  runner:
+    runs-on: ubuntu-latest
+    name: Self-hosted runner simulation
+
+    steps:
+      - name: Show runner info
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner Arch: $RUNNER_ARCH"
+          echo "Runner Name: $RUNNER_NAME"
+          echo "Runner Temp: $RUNNER_TEMP"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "Pool: GitHub-hosted"
+          echo "Agent: self-hosted runner simulation"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check Python
+        run: python --version
+
+      - name: Finish
+        run: echo "Runner job finished ✅"
