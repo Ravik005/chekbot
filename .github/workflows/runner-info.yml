@@ -1,0 +1,33 @@
+name: Runner Info
+
+on:
+  workflow_dispatch:
+
+jobs:
+  runner-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show runner environment
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner Arch: $RUNNER_ARCH"
+          echo "Runner name: $RUNNER_NAME"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          echo "Hostname: $(hostname)"
+          echo "User: $(whoami)"
+          echo "Python version:"
+          python --version || true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Show python after setup
+        run: python --version
+
+      - name: Agent pool simulation
+        run: |
+          echo "Pool: GitHub-hosted"
+          echo "Image: ubuntu-latest"
+          echo "This is analog of Azure Pipelines Agent Pool."
