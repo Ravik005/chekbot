@@ -9,22 +9,22 @@ jobs:
     name: Self-hosted runner test
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
       - name: Show runner info
-        shell: pwsh
+        shell: powershell
         run: |
-          echo "Runner OS: ${{ runner.os }}"
-          echo "Runner Arch: ${{ runner.arch }}"
-          echo "Runner Name: ${{ runner.name }}"
-          echo "Hostname: $env:COMPUTERNAME"
-          echo "User: $env:USERNAME"
-          echo "Pool: self-hosted"
+          Write-Output "Runner OS: ${{ runner.os }}"
+          Write-Output "Runner Arch: ${{ runner.arch }}"
+          Write-Output "Runner Name: ${{ runner.name }}"
+          Write-Output "Hostname: $env:COMPUTERNAME"
+          Write-Output "User: $env:USERNAME"
+          Write-Output "Pool: self-hosted"
           "## Runner Info" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           "- OS: ${{ runner.os }}" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           "- Hostname: $env:COMPUTERNAME" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           "- User: $env:USERNAME" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,15 +32,16 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
+        shell: powershell
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
 
       - name: Run tests
-        shell: pwsh
+        shell: powershell
         run: |
           pytest -q
           "## Test Results" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           "| Test | Status |" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           "| --- | --- |" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
-          "| test_smoke.py | ✅ passed |" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          "| test_smoke.py | passed |" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
